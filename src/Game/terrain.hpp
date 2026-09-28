@@ -14,6 +14,7 @@ public:
     float seaLevel() const { return m_seaLevel; }
     float heightAt(float x, float z) const;
     glm::vec3 normalAt(float x, float z) const;
+    float roadCoverageAt(float x, float z) const;
     const std::vector<float>& heights() const { return m_heights; }
     const std::vector<float>& roads() const { return m_roads; }
     // Road coverage sampled finely enough to draw: see the loader for why the

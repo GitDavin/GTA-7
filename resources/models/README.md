@@ -7,9 +7,12 @@
   hydrant, trash can, bench, utility box, road barrier, tarpaulin-covered car,
   old tyre and manhole cover. `World::placeProps()` places them along the baked
   roads rather than baking them into the scene file.
-- Trees: 12 Poly Haven scanned trees (jacaranda, three island trees, a small
-  broadleaf, two quiver trees, plus five second imports of those sources with a
-  different canopy), imported by `tools/import_polyhaven_trees.py`.
+- Trees: 12 Quaternius Stylized Nature MegaKit trees: five broadleaf forms,
+  four pines and three twisted coastal forms. Their different trunks and
+  crowns are instanced at varied heights according to terrain and biome.
+- Ground detail: two grasses, two flower groups, a fern, a flowering bush and
+  three rock chunks from the same Quaternius pack. Nearby instances are streamed
+  by terrain cell; rock chunks favor steep, high slopes.
 
 These assets are dedicated to the public domain under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
@@ -17,16 +20,27 @@ They can be copied, modified and redistributed, including commercially, without 
 Credit is retained voluntarily. See `manifest.json` for original pack pages, download locations
 and SHA-256 hashes. Quaternius GLB exports were downloaded from the artist's Poly Pizza listings.
 Kenney GLBs and their palette texture were extracted from the official pack ZIPs.
-Poly Haven trees are downloaded from the URLs in the manifest and rebuilt locally;
-`source_sha256` records the download, `sha256` the committed result.
+Quaternius nature models are extracted from the free Standard pack ZIP with
+`tools/import_quaternius_nature.py`; `source_sha256` records the ZIP and `sha256`
+the committed GLB. Older Poly Haven trees remain in the repository for comparison.
 The model files retain all original animations. No runtime network access is required.
 
 Kenney's original license notices are retained alongside the models. The Quaternius pack pages
 linked in the manifest state CC0 and free personal/commercial use.
 
+## Quaternius nature import
+
+Download the free **Standard** ZIP from
+https://quaternius.com/packs/stylizednaturemegakit.html and run:
+
+    python3 tools/import_quaternius_nature.py /path/to/standard.zip
+
+The script packs the selected glTF models into self-contained GLBs with smaller
+embedded textures and updates `manifest.json`. It requires Pillow.
+
 ## Poly Haven import
 
-`tools/import_polyhaven.py` handles both the trees and the street props, and
+`tools/import_polyhaven.py` handles the older trees and the street props, and
 needs `curl`, `numpy`, `Pillow` and `gltfpack` (`npx gltfpack` works):
 
     python3 tools/import_polyhaven.py [--only NAME ...]

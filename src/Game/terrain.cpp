@@ -60,6 +60,17 @@ glm::vec3 Terrain::normalAt(float x, float z) const
     float d = m_spacing * .5f;
     return glm::normalize(glm::vec3(heightAt(x-d,z)-heightAt(x+d,z), 2*d, heightAt(x,z-d)-heightAt(x,z+d)));
 }
+float Terrain::roadCoverageAt(float x, float z) const
+{
+    const float u=(x+extent()*.5f)/extent()*(m_roadMaskResolution-1);
+    const float v=(z+extent()*.5f)/extent()*(m_roadMaskResolution-1);
+    if(u<0 || v<0 || u>=m_roadMaskResolution-1 || v>=m_roadMaskResolution-1) return 0;
+    const int ix=int(u), iz=int(v), n=m_roadMaskResolution;
+    const float fx=u-ix, fz=v-iz;
+    const auto at=[&](int x0,int z0){return float(m_roadMask[z0*n+x0])/255.f;};
+    return (1-fz)*((1-fx)*at(ix,iz)+fx*at(ix+1,iz))+
+           fz*((1-fx)*at(ix,iz+1)+fx*at(ix+1,iz+1));
+}
 std::vector<float> Terrain::vertices(int x0, int z0, int cells, int stride, bool skirts) const
 {
     std::vector<float> result;

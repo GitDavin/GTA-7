@@ -509,6 +509,14 @@ int Game::run(bool smokeTest, bool benchmark)
             }
             std::string capture="smoke-"+place.kind+".ppm";
             m_capturePath=capture.c_str();render();m_capturePath=nullptr;
+            if(place.kind=="forest" || place.kind=="district") {
+                m_camera=Camera();m_camera.maxDistance=22;m_camera.processScroll(-11);
+                m_camera.processMouse(150,25);
+                m_camera.follow(m_player->position+glm::vec3(0,2,0));
+                for(int frame=0;frame<12;++frame)render();
+                std::string closeCapture="smoke-"+place.kind+"-close.ppm";
+                m_capturePath=closeCapture.c_str();render();m_capturePath=nullptr;
+            }
         }
         m_player->position={2800,0,-2800};m_camera.follow(m_player->position);
         for(int frame=0;frame<5;++frame) {streamActors();render();}

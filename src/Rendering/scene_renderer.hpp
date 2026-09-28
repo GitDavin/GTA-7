@@ -2,6 +2,7 @@
 #include <memory>
 #include <vector>
 #include <map>
+#include <set>
 #include "Game/world.hpp"
 #include "material.hpp"
 #include "mesh.hpp"
@@ -30,6 +31,7 @@ private:
     struct Batch { glm::vec3 center; float radius, distance; Material material; std::unique_ptr<Mesh> mesh;
         std::vector<const StaticBox*> boxes; std::vector<const Marking*> markings; };
     void build(Batch& batch);
+    void updateGroundCover(const glm::vec3& camera);
     const World& m_world;
 
     struct Instance { glm::mat4 matrix; glm::vec3 center; float radius; };
@@ -48,6 +50,7 @@ private:
 
     std::vector<Batch> m_batches;
     mutable std::vector<Model> m_models;
+    std::set<std::pair<int,int>> m_groundCells;
     mutable std::vector<glm::mat4> m_visible; // scratch, reused every pass
     // Textures the instanced materials point at are owned here.
     std::vector<std::unique_ptr<Texture>> m_textures;

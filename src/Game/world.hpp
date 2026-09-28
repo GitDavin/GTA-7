@@ -43,7 +43,7 @@ struct Landmark { std::string kind, name; glm::vec3 position; };
 struct Road { float width; std::vector<glm::vec3> route; };
 // Painted road marking: a rectangle on the ground plan, laid over whatever
 // shape the terrain turned out to be rather than standing on it as a slab.
-struct Marking { glm::vec2 center, size; glm::vec3 color; };
+struct Marking { glm::vec2 center, size; glm::vec3 color; float yaw = 0; };
 // Kerbside scenery. -1 as the model means the manhole cover, which is placed on
 // the road surface rather than beside it.
 struct PropSpawn { glm::vec3 feet; float yaw, height; int model; };

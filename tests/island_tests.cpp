@@ -26,6 +26,15 @@ int main() {
     require(cars.size()==VehicleModels.size(),"Not all vehicle models appear in the map");
     require(trees.size()==TreeModels.size() && world.trees().size()>1000,"Tree variation or saved placement is incomplete");
     require(world.roads().size()>50,"Authored road network is loaded");
+    require(world.markings().size()>500,"Road signaling is missing");
+    for(const Marking& paint:world.markings()) {
+        const float angle=glm::radians(paint.yaw), c=std::cos(angle), s=std::sin(angle);
+        for(float u:{-.5f,0.f,.5f}) for(float v:{-.5f,0.f,.5f}) {
+            const float x=paint.center.x+c*u*paint.size.x+s*v*paint.size.y;
+            const float z=paint.center.y-s*u*paint.size.x+c*v*paint.size.y;
+            require(world.terrain().roadCoverageAt(x,z)>.65f,"Road marking leaves the asphalt");
+        }
+    }
     require(world.vehicleSpawns().size()>25,"Island traffic and parked cars are loaded");
     require(world.groundHeightAt(-450,-180,19)>17.99f,"Bridge deck supports an actor above the strait");
     require(world.groundHeightAt(-450,-180,1)<0,"Bridge does not teleport a swimmer onto its deck");

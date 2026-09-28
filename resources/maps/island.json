@@ -7,14 +7,14 @@
   "sea_level": 0.0,
   "height_range": [
     -38.0,
-    314.1925352093519
+    394.4750803156067
   ],
-  "road_mask_grid": 4097,
-  "buildings": 557,
-  "scene_records": 29938,
-  "vehicles": 86,
-  "pedestrians": 101,
-  "road_segments": 2027,
+  "road_mask_grid": 8193,
+  "buildings": 1132,
+  "scene_records": 25388,
+  "vehicles": 27,
+  "pedestrians": 42,
+  "road_segments": 8341,
   "name": "Twin Palms",
   "landmarks": [
     {
@@ -120,8 +120,8 @@
       "name": "Sierra Forest",
       "kind": "forest",
       "position": [
-        -2050,
-        170,
+        -2150,
+        179,
         -1050
       ]
     },
@@ -172,8 +172,8 @@
     }
   ],
   "sha256": {
-    "island.bin": "16f2ad3f8aee12a290b02772b7887906bd9572b1869dbfa2ec0b2280fa04f457",
-    "island.scene": "04e1ffeb8998f7bd8fbfda20ac48048546dd725c489d2be99706fe29f6099810",
-    "island-overview.png": "1fbe0a4bd1f68408574bd795955add28668c7d1f0a8aaf6e10a2e70711952f89"
+    "island.bin": "fca2bc0b17331320dbebf3840de7b5cc8effc14525399bcbcfd71a1aa53d5e72",
+    "island.scene": "f8fa0bb8ec53e8405604ea88d5203535c53c965518875910f45268fd00f43803",
+    "island-overview.png": "d821f1eccde442f3c15ad6db4d191b9a0880450b794ece4c644ddfa8381a1a00"
   }
 }

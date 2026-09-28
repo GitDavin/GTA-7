@@ -1,4 +1,9 @@
-Poly Haven scanned trees - CC0 1.0 Universal (public domain)
+Tree models - CC0 1.0 Universal (public domain)
+
+The commontree_*, pine_* and twistedtree_* models are from Quaternius's
+Stylized Nature MegaKit: https://quaternius.com/packs/stylizednaturemegakit.html
+They were extracted from the free Standard pack by tools/import_quaternius_nature.py.
+The other trees in this directory are Poly Haven scans.
 https://creativecommons.org/publicdomain/zero/1.0/
 
 Source: https://polyhaven.com/models  (per-model pages are listed in ../manifest.json)

@@ -61,8 +61,9 @@ World::World()
             TreeSpawn tree; tree.feet=vec(); row >> tree.height >> tree.yaw >> tree.model;
             if(tree.height<=0 || tree.model<0 || tree.model>=int(TreeModels.size())) throw std::runtime_error("Invalid baked tree");
             m_trees.push_back(tree);
-            float trunkHeight=tree.height*3.1f/7.0f;
-            StaticBox trunk{tree.feet+glm::vec3(0,trunkHeight*.5f,0),{.65f,trunkHeight,.65f},{.32f,.23f,.16f},false,0,true};
+            float trunkHeight=tree.height*(tree.model>=5 && tree.model<=8 ? .34f : .27f);
+            float trunkWidth=std::clamp(tree.height*.075f,.48f,1.65f);
+            StaticBox trunk{tree.feet+glm::vec3(0,trunkHeight*.5f,0),{trunkWidth,trunkHeight,trunkWidth},{.32f,.23f,.16f},false,0,true};
             m_boxes.push_back(trunk);
             m_colliders.push_back(CollisionBox::fromCenterHalf(trunk.center,trunk.size*.5f));
         }
@@ -71,6 +72,7 @@ World::World()
             Marking marking;
             row >> marking.center.x >> marking.center.y >> marking.size.x >> marking.size.y
                 >> marking.color.r >> marking.color.g >> marking.color.b;
+            if(!(row >> marking.yaw)) marking.yaw=0;
             if (marking.size.x <= 0 || marking.size.y <= 0) throw std::runtime_error("Invalid baked marking");
             m_markings.push_back(marking);
         }

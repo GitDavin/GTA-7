@@ -39,7 +39,13 @@ int main() {
     World world;
     check(world.groundSize().x == 6144, "expanded city bounds");
     check(!world.collides(CollisionBox::fromCenterHalf({0, 8.9f, 0}, {0.3f, 0.9f, 0.3f})), "player spawn clear");
-    check(close(world.groundHeightAt(21, -30, 8.45f), 8.16f), "inaccessible roofs are excluded");
+    const StaticBox* tower = nullptr;
+    for (const auto& box : world.boxes())
+        if (box.facade && box.size.y > 40) { tower = &box; break; }
+    check(tower != nullptr, "city has a tall building for the roof test");
+    float street = world.terrain().heightAt(tower->center.x, tower->center.z);
+    check(close(world.groundHeightAt(tower->center.x, tower->center.z, street + .45f), street),
+          "inaccessible roofs are excluded");
     for (const Ramp& ramp : world.ramps()) {
         glm::vec3 along = ramp.alongX ? glm::vec3(1,0,0) : glm::vec3(0,0,1);
         auto low = ramp.footprintCenter - along * ramp.footprintSize.y * 0.5f;
@@ -86,9 +92,9 @@ int main() {
     moveHorizontal(pos, {12,0,2}, true, bounds, ctx);
     check(pos.x < 2.7f && pos.z > 1.9f, "fast motion cannot tunnel through thin walls and slides along them");
     pos = {7.5f,8,20};
-    Context curb{[&](const CollisionBox& b){return world.collides(b);}, [&](float x,float z){
-        auto b = bounds(); b.center.x=x; b.center.z=z; return world.supportHeight(b,pos.y+MAX_STEP_UP);
-    }};
+    auto curbBox = CollisionBox::fromCenterHalf({8.75f,8.08f,20}, {1,.08f,2});
+    Context curb{[&](const CollisionBox& b){return curbBox.intersects(b);},
+                 [](float x,float){return x+.3f>=7.75f ? 8.16f : 8.f;}};
     moveHorizontal(pos, {1,0,0}, true, bounds, curb);
     check(pos.x > 8.4f && close(pos.y,8.16f), "walk onto sidewalk with leading edge of footprint");
     std::cout << checks << " physics checks passed\n";

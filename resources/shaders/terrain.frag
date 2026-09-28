@@ -21,17 +21,44 @@ void main() {
     vec3 n=normalize(vNormal);
     vec2 uv=((vFragPos.xz/terrainExtent+.5)*(terrainResolution-1.0)+.5)/terrainResolution;
     float road=texture(roadMask,vFragPos.xz/terrainExtent+.5).r;
-    float variation=noise(vFragPos.xz*.12)*.16+noise(vFragPos.xz*1.8)*.07;
-    vec3 grass=vec3(.22,.34,.17)+variation*vec3(.5,.6,.3);
+    // Project the procedural texture on all three planes. World XZ alone
+    // stretches into vertical streaks on the steep Sierra rock faces.
+    vec3 projection=pow(abs(n),vec3(4.0));
+    projection/=max(dot(projection,vec3(1.0)),.0001);
+    float broad=dot(projection,vec3(noise(vFragPos.yz*.018),
+                                      noise(vFragPos.xz*.018),
+                                      noise(vFragPos.xy*.018)));
+    float detail=dot(projection,vec3(noise(vFragPos.yz*.22),
+                                       noise(vFragPos.xz*.22),
+                                       noise(vFragPos.xy*.22)));
+    float variation=(broad-.5)*.15+(detail-.5)*.09;
+    vec3 grass=vec3(.20,.30,.17)+variation*vec3(.5,.6,.3);
+    vec3 scrub=vec3(.32,.34,.23)+variation*vec3(.5,.45,.25);
     vec3 sand=vec3(.67,.60,.41)+variation*.4;
-    vec3 rock=vec3(.39,.41,.38)+variation*.7;
-    float stone=max(smoothstep(.18,.55,1.0-n.y),smoothstep(270,420,vFragPos.y)*.4);
-    vec3 base=mix(grass,rock,stone);
+    vec3 rock=vec3(.38,.39,.37)+variation*.55;
+    // Slope and elevation split broad grass, sparse scrub and exposed
+    // stone. Low-frequency noise breaks the contour into natural patches.
+    float slope=1.0-n.y;
+    float exposed=smoothstep(.11,.31,slope+(broad-.5)*.11);
+    float high=smoothstep(95,235,vFragPos.y);
+    float stone=clamp(exposed*(.48+.42*high)+smoothstep(190,315,vFragPos.y)*.31,0,1);
+    float dry=smoothstep(55,190,vFragPos.y)*(.35+.3*(1.0-broad));
+    vec3 base=mix(mix(grass,scrub,dry),rock,stone);
+    float strata=sin(vFragPos.y*.17+broad*5.0)*.018;
+    float rockyPatch=smoothstep(.36,.72,broad)*smoothstep(.12,.40,slope);
+    base+=stone*(strata+(rockyPatch-.4)*.045);
     base=mix(sand,base,smoothstep(seaLevel+1.2,seaLevel+5.0,vFragPos.y));
-    vec3 asphalt=vec3(.085,.095,.10)+noise(vFragPos.xz*3.0)*.025;
-    vec3 trail=vec3(.36,.28,.17)+variation*.3;
-    base=mix(base,trail,smoothstep(.2,.48,road));
-    base=mix(base,asphalt,smoothstep(.63,.85,road));
+    vec3 asphalt=vec3(.092,.100,.108)+noise(vFragPos.xz*.7)*.025;
+    vec3 dirt=vec3(.34,.29,.22)+variation*.2;
+    vec3 curb=vec3(.52,.51,.46)+variation*.16;
+    // The fine mask carries sub-metre shoulder coverage. Derivative-aware
+    // thresholds keep bends smooth even when the road spans only a few pixels.
+    float aa=max(fwidth(road)*.65,.012);
+    float shoulder=smoothstep(.045-aa,.34+aa,road);
+    float pavement=smoothstep(.57-aa,.84+aa,road);
+    float rural=smoothstep(20,55,vFragPos.y);
+    base=mix(base,mix(curb,dirt,rural),shoulder*.93);
+    base=mix(base,asphalt,pavement);
     float shadow=0;
     // Same normal-offset lookup as the lit pass, so terrain and the objects
     // standing on it agree about where a shadow starts.

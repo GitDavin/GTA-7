@@ -7,7 +7,7 @@ int main() {
     Terrain terrain;
     auto require = [](bool ok, const char* message) { if (!ok) throw std::runtime_error(message); };
     require(terrain.resolution()==1025 && terrain.extent()==6144, "Baked island dimensions");
-    require(terrain.roadMaskResolution()==4097, "Fine road coverage resolution");
+    require(terrain.roadMaskResolution()==8193, "Fine road coverage resolution");
     require(terrain.vertices(0,0,32,8).size()==4*4*6*8, "Coarse LOD reduces triangles by 64 times");
     require(terrain.vertices(0,0,32,4).size()==8*8*6*8, "Medium LOD reduces triangles by 16 times");
     require(terrain.vertices(0,0,32,8,true).size()>terrain.vertices(0,0,32,8).size(), "LOD boundary skirts are generated");

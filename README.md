@@ -15,10 +15,10 @@ The playable world is an original Vice City–inspired **6,144 × 6,144 metre co
 [Landmark guide](docs/twin-palms.svg) · [Ocean Drive](docs/ocean-drive.jpg) · [Sierra forest](docs/sierra-forest.jpg) · [Mercy Hospital](docs/mercy-hospital.jpg)
 
 - Ocean Drive follows the eastern coast, with pastel hotels, lane markings, lamps and a promenade. Sunrise Beach and South Beach provide two sandy waterfronts.
-- Bayfront, the Art Deco quarter, Palm residential, Marina village and the western Garden suburb connect through arterial roads and curved residential streets. Houses along the curved streets face their frontage.
+- Bayfront, the Art Deco quarter, Palm residential, Marina village and the western Garden suburb connect through arterial roads and curved residential streets. The districts use bent avenues, uneven side lanes, varied lot widths and planted gaps; houses face their street frontage.
 - Mercy Hospital and Bay Police have distinct wings, entrance courtyards and rooftop markers. Parks are scattered between neighborhoods.
-- The western Sierra rises above 300 metres, with larger forest trees, a winding scenic road, a lookout and an earth hiking trail.
-- More than 500 buildings, the full 19-model vehicle catalog, varied trees and baked street furniture. Ambient traffic and animated pedestrians activate around the player.
+- The western Sierra rises above 300 metres in linked ridges, with exposed rocky slopes, sheltered forest shelves, a winding scenic road, a lookout and an earth hiking trail.
+- More than 1,100 buildings, the full 19-model vehicle catalog, varied trees and baked street furniture. Ambient traffic and animated pedestrians activate around the player.
 - Full collision and terrain metadata remain available everywhere. Detailed terrain and building meshes stream gradually, with distance LOD, independent camera/shadow culling, and hard residency caps. Returning to an area recreates its ambient actors from saved routes.
 - Animated ocean, swimming, vehicle recovery, a north-up minimap, landmark quick travel (F1 → Player), and optional courier missions between neighborhoods. Hospital and police markers appear on the map; these are exterior landmarks rather than new service/interior gameplay.
 
@@ -44,7 +44,7 @@ Shadows come from one 4,096 x 4,096 map fitted around whatever the player is con
 
 ## Movement and collisions
 
-Buildings are merged into spatial batches before distance culling. Trees and street props are instanced instead - one copy of each model's geometry and a per-frame buffer of the matrices that survive culling - which is what keeps 1,162 trees and 1,300 props affordable. A spatial index limits static collision queries to nearby objects. Terrain loads in mesh chunks; none of this changes the baked map layout.
+Buildings are merged into spatial batches before distance culling. Trees and street props are instanced instead - one copy of each model's geometry and a per-frame buffer of the matrices that survive culling - which keeps thousands of trees and hundreds of props affordable. Nearby grass, flowers, ferns, bushes and rock chunks stream in 128 metre cells and are also instanced; slope, elevation, road coverage and building clearance control their placement. A spatial index limits static collision queries to nearby objects. Terrain loads in mesh chunks; none of this changes the baked map layout.
 
 Vehicles use upright oriented boxes with separating-axis collision checks; their hitboxes match their heading without ballooning diagonally. Steering cannot rotate a car into a wall. Character footprints stay stable while their bodies turn. Movement uses small substeps and slides along obstacles.
 
@@ -61,11 +61,10 @@ the main and shadow passes share each actor's skinned pose.
 
 [Character contact sheet](docs/models-characters.png) · [19 vehicles](docs/models-cars.png) · [12 trees](docs/models-trees.png)
 
-Trees and street props are Poly Haven photogrammetry scans, rebuilt for real-time use by
-`tools/import_polyhaven.py`: the wood is simplified with meshoptimizer and the canopy is
-replaced with textured leaf cards sampled from the scan's own leaf positions, because no
-general-purpose simplifier can thin half a million individually modelled leaves without
-leaving a bare skeleton.
+The active trees and ground cover come from Quaternius's free CC0 Stylized Nature
+MegaKit, packed for the renderer by `tools/import_quaternius_nature.py`. Broadleaf,
+pine and twisted forms are mixed by biome and tree age. Street props remain Poly
+Haven scans, rebuilt for real-time use by `tools/import_polyhaven.py`.
 
 Everything bundled here is CC0 **except** `cars/porsche-930.glb`, which was supplied
 locally and whose licence is unknown - it is recorded as such in the manifest, and a real

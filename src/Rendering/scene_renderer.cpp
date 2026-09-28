@@ -10,6 +10,8 @@
 #include <tuple>
 #include <limits>
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <glm/gtc/matrix_transform.hpp>
 
 std::vector<SceneRenderer::Model::Surface> SceneRenderer::loadSurfaces(const ModelAsset& asset)
@@ -67,8 +69,10 @@ void SceneRenderer::build(Batch& batch)
 
         const int nx=std::max(1,int(std::ceil(marking.size.x/1.0f))), nz=std::max(1,int(std::ceil(marking.size.y/1.0f)));
         auto corner=[&](int i,int j) {
-            glm::vec3 p(marking.center.x-marking.size.x*.5f+marking.size.x*float(i)/float(nx),0,
-                        marking.center.y-marking.size.y*.5f+marking.size.y*float(j)/float(nz));
+            const float lx=-marking.size.x*.5f+marking.size.x*float(i)/float(nx);
+            const float lz=-marking.size.y*.5f+marking.size.y*float(j)/float(nz);
+            const float c=std::cos(glm::radians(marking.yaw)),s=std::sin(glm::radians(marking.yaw));
+            glm::vec3 p(marking.center.x+c*lx+s*lz,0,marking.center.y-s*lx+c*lz);
             // Just clear of the surface: enough to win the depth test at range,
             // little enough that it never reads as a kerb.
             p.y=terrain.heightAt(p.x,p.z)+.035f;
@@ -120,7 +124,7 @@ SceneRenderer::SceneRenderer(const World& world) : m_world(world)
     }
     // One entry per model: its geometry once, then every placement of it.
     // Trees first, then the kerbside props, then the manhole cover.
-    m_models.resize(TreeModels.size()+PropModels.size()+1);
+    m_models.resize(TreeModels.size()+PropModels.size()+1+GroundModels.size());
     auto place=[&](size_t model,const glm::vec3& feet,float yaw,float height,const glm::vec3& size) {
         auto matrix=glm::translate(glm::mat4(1),feet)*glm::rotate(glm::mat4(1),glm::radians(yaw),glm::vec3(0,1,0))
                    *glm::scale(glm::mat4(1),glm::vec3(height));
@@ -133,7 +137,8 @@ SceneRenderer::SceneRenderer(const World& world) : m_world(world)
         m_models[i].surfaces=loadSurfaces(asset);
         const auto size=asset.size();
         for(const auto& tree:world.trees())
-            if(size_t(tree.model)==i) place(i,tree.feet,tree.yaw,tree.height,size);
+            if(size_t(tree.model)==i)
+                place(i,tree.feet-glm::vec3(0,.12f*tree.height/7.f,0),tree.yaw,tree.height,size);
     }
     for(size_t i=0;i<PropModels.size()+1;++i) {
         const bool manhole=i==PropModels.size();
@@ -148,8 +153,94 @@ SceneRenderer::SceneRenderer(const World& world) : m_world(world)
             if((prop.model<0)==manhole && (manhole || size_t(prop.model)==i))
                 place(model,prop.feet,prop.yaw,prop.height,size);
     }
-    for(auto& model:m_models)
-        if(!model.cells.empty()) glGenBuffers(1,&model.buffer);
+    constexpr size_t groundFirst=TreeModels.size()+PropModels.size()+1;
+    for(size_t i=0;i<GroundModels.size();++i) {
+        ModelAsset asset("resources/models/vegetation/"+std::string(GroundModels[i])+".glb",false);
+        m_models[groundFirst+i].surfaces=loadSurfaces(asset);
+        m_models[groundFirst+i].distance=i>=6?330:155;
+    }
+    for(size_t i=0;i<m_models.size();++i)
+        if(!m_models[i].cells.empty() || i>=groundFirst) glGenBuffers(1,&m_models[i].buffer);
+}
+
+void SceneRenderer::updateGroundCover(const glm::vec3& camera)
+{
+    constexpr int tile=128;
+    constexpr size_t groundFirst=TreeModels.size()+PropModels.size()+1;
+    const Terrain& terrain=m_world.terrain();
+    const auto home=std::pair{int(std::floor(camera.x/tile)),int(std::floor(camera.z/tile))};
+    for(auto it=m_groundCells.begin();it!=m_groundCells.end();) {
+        const float dx=(it->first+.5f)*tile-camera.x, dz=(it->second+.5f)*tile-camera.z;
+        if(std::hypot(dx,dz)>375) {
+            for(size_t i=0;i<GroundModels.size();++i) m_models[groundFirst+i].cells.erase(*it);
+            it=m_groundCells.erase(it);
+        } else ++it;
+    }
+    // One deterministic tile per frame avoids a teleport hitch. The fixed
+    // 128 m cells are shared with the instance gatherer's spatial index.
+    std::vector<std::pair<float,std::pair<int,int>>> wanted;
+    for(int z=home.second-2;z<=home.second+2;++z)
+    for(int x=home.first-2;x<=home.first+2;++x) {
+        const auto cell=std::pair{x,z};
+        const float d=std::hypot((x+.5f)*tile-camera.x,(z+.5f)*tile-camera.z);
+        if(d<330 && !m_groundCells.count(cell)) wanted.push_back({d,cell});
+    }
+    if(wanted.empty()) return;
+    const auto cell=std::min_element(wanted.begin(),wanted.end())->second;
+    m_groundCells.insert(cell);
+    auto hash=[](int x,int z) {
+        uint32_t value=uint32_t(x)*374761393u+uint32_t(z)*668265263u+731942u;
+        value=(value^(value>>13))*1274126177u;
+        return float(value^(value>>16))/4294967295.f;
+    };
+    for(int iz=0;iz<40;++iz) for(int ix=0;ix<40;++ix) {
+        const int gx=cell.first*40+ix,gz=cell.second*40+iz;
+        const float x=cell.first*tile+(ix+.5f)*3.2f+(hash(gx+11,gz)-.5f)*1.8f;
+        const float z=cell.second*tile+(iz+.5f)*3.2f+(hash(gx,gz+37)-.5f)*1.8f;
+        if(std::abs(x)>terrain.extent()*.5f-4 || std::abs(z)>terrain.extent()*.5f-4) continue;
+        const float h=terrain.heightAt(x,z);
+        if(h<4 || h>380) continue;
+        const auto normal=terrain.normalAt(x,z);
+        if(normal.y<.28f) continue;
+        if(terrain.roadCoverageAt(x,z)> .02f ||
+           terrain.roadCoverageAt(x+2,z)> .02f || terrain.roadCoverageAt(x-2,z)> .02f ||
+           terrain.roadCoverageAt(x,z+2)> .02f || terrain.roadCoverageAt(x,z-2)> .02f) continue;
+        if(normal.y<.82f || h>225) {
+            const float cluster=.35f+.65f*std::pow(.5f+.5f*std::sin(x*.018f+std::sin(z*.013f)*2.f),2.f);
+            const float rockyDensity=(.027f+.08f*std::clamp(.82f-normal.y,0.f,.54f))*cluster;
+            if(h<30 || hash(gx+71,gz-63)>rockyDensity) continue;
+            const CollisionBox footprint=CollisionBox::fromCenterHalf({x,h+.3f,z},{.45f,.3f,.45f});
+            if(m_world.collides(footprint)) continue;
+            const size_t kind=6+std::min(2,int(hash(gx-29,gz+19)*3));
+            const float height=1.2f+hash(gx+103,gz-5)*2.5f;
+            const glm::vec3 feet(x,h-height*.22f,z);
+            const auto matrix=glm::translate(glm::mat4(1),feet)
+                             *glm::rotate(glm::mat4(1),hash(gx-47,gz+23)*6.2831853f,glm::vec3(0,1,0))
+                             *glm::scale(glm::mat4(1),glm::vec3(height));
+            m_models[groundFirst+kind].cells[cell].push_back({matrix,feet+glm::vec3(0,height*.5f,0),height});
+            continue;
+        }
+        const bool forest=x<-900 && z<-500 && h>25;
+        const float patch=.75f+.25f*std::sin(x*.021f+std::sin(z*.014f)*2.5f)*std::sin(z*.025f);
+        float density=(forest?.74f:.43f)*patch;
+        density*=1.f-.65f*std::clamp((h-125.f)/100.f,0.f,1.f);
+        if(hash(gx+71,gz-63)>density) continue;
+        const CollisionBox footprint=CollisionBox::fromCenterHalf({x,h+.18f,z},{.22f,.18f,.22f});
+        if(m_world.collides(footprint)) continue;
+        const float choice=hash(gx-29,gz+19);
+        size_t kind;
+        if(forest && choice>.82f) kind=4;
+        else if(choice>.975f && h<70) kind=5;
+        else if(choice>.91f && h<100) kind=2+int(hash(gx+7,gz+17)*2);
+        else kind=choice>.44f?1:0;
+        float height=(kind<2?.24f:kind<4?.43f:kind==4?.62f:1.1f)
+                     *(.72f+hash(gx+103,gz-5)*.65f);
+        glm::vec3 feet(x,h-.025f,z);
+        auto matrix=glm::translate(glm::mat4(1),feet)
+                   *glm::rotate(glm::mat4(1),hash(gx-47,gz+23)*6.2831853f,glm::vec3(0,1,0))
+                   *glm::scale(glm::mat4(1),glm::vec3(height));
+        m_models[groundFirst+kind].cells[cell].push_back({matrix,feet+glm::vec3(0,height*.5f,0),height*.9f});
+    }
 }
 
 size_t SceneRenderer::residentBytes() const
@@ -163,6 +254,7 @@ size_t SceneRenderer::residentChunks() const
 }
 void SceneRenderer::updateStreaming(Renderer& renderer,const glm::vec3& camera,const glm::vec3& focus)
 {
+    updateGroundCover(camera);
     std::vector<std::pair<float,size_t>> wanted;
     for(size_t i=0;i<m_batches.size();++i) {
         auto& batch=m_batches[i];
@@ -232,7 +324,8 @@ void SceneRenderer::drawShadow(Renderer& renderer,const glm::vec3& focus) const
     for(const auto& batch:m_batches)
         if(batch.mesh && renderer.visibleSphere(batch.center,batch.radius,true) && glm::length(glm::vec2(batch.center.x-focus.x,batch.center.z-focus.z))<210+batch.radius)
             renderer.drawShadow(*batch.mesh,glm::mat4(1),batch.material);
-    for(auto& model:m_models) {
+    for(size_t i=0;i<TreeModels.size()+PropModels.size()+1;++i) {
+        auto& model=m_models[i];
         const int count=gather(model,renderer,focus,true,210);
         if(!count)continue;
         for(const auto& surface:model.surfaces)

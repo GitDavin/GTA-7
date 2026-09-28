@@ -312,6 +312,87 @@
     "sha256": "da46e47a017a94e78360c1d2af38bdbdc69b614b3506a7729bfe97e2e5577656"
   },
   {
+    "file": "trees/commontree_1.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "ab0ca852beab0c56d774cb93b93d7732b9786bdf66e3714d3066597b70b1e5fd"
+  },
+  {
+    "file": "trees/commontree_2.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "14617c5e79c806193217be5bdacbf4de3ecb428d276ea64c07207fbed4e26b1e"
+  },
+  {
+    "file": "trees/commontree_3.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "91a1be25c91cdbfca54110f21ad761d4749d50c9e7595ecd540fb7877bdfef26"
+  },
+  {
+    "file": "trees/commontree_4.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "641951b1460e0399293917b42fdf4dbacba9cb2edb8bd16ca952acb4a5971164"
+  },
+  {
+    "file": "trees/commontree_5.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "d610aa67a1afe148e4c98f5dac0901f783608a0dcbc272f13bcbded29a928ea3"
+  },
+  {
+    "file": "trees/pine_1.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8e101ce0f7c4321ecf79b794aa76d048294a0c9c1aca2b8336af8e68c06c321d"
+  },
+  {
+    "file": "trees/pine_2.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "504c78e9af39b981a9bf25ac10e621ecb765bd182c3683b96411823b5c23d22a"
+  },
+  {
+    "file": "trees/pine_3.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "c06a34f72e9e2bcfa5bc02d211ea909ec4208ca43b5da2e0880e991d6278e7ee"
+  },
+  {
+    "file": "trees/pine_4.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "d5e3c8958aea2484ba265a5ebecc4a49eb634f2b373b462e3916c377b4ea0cab"
+  },
+  {
     "file": "trees/tree_island_a.glb",
     "source": "https://polyhaven.com/a/island_tree_01",
     "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf",
@@ -418,5 +499,113 @@
     "license": "CC0-1.0",
     "source_sha256": "3062a709614c05b80fdc1e56583998bc3cb1027b0d52f956c8ecfb882ff8ca6d",
     "sha256": "a7e1ec407763bf61aab8a835b5bd2516a6160ce9409c20391d2f621dced475b4"
+  },
+  {
+    "file": "trees/twistedtree_1.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "31c7f0ec727bbe8e5d7862f79b4a39dcefb4b4911f67f5e2a0a201c01d874eed"
+  },
+  {
+    "file": "trees/twistedtree_2.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "d74ca649c0b2a10018525b69f668ac114995e6fc8674b22b5ff90909ee07f82d"
+  },
+  {
+    "file": "trees/twistedtree_3.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "b965c6ae15ce16ad6e951ad5abc1a6d28d2da3c794ed238860e378e72802d3db"
+  },
+  {
+    "file": "vegetation/bush_common_flowers.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "c8910cd074f6d7141c078dd0be2dd01ae8e4c6369a248ede1de2104adec99563"
+  },
+  {
+    "file": "vegetation/fern_1.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "13b12a2029cb38125cbdea1d86ff3d300f68b611ace6a2e61ed09218c8114638"
+  },
+  {
+    "file": "vegetation/flower_3_group.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "7dddefa0b59fe764cf72e1fd79adf1ceb33d9f0c64749cc6efa11e739b77bf7d"
+  },
+  {
+    "file": "vegetation/flower_4_group.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "07818cece5422b2eeee3c08f7e07ec1cb33976c2492f76a35b7c374a75600772"
+  },
+  {
+    "file": "vegetation/grass_common_short.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "7c6264951edc7d796568c6aaa3b7a29c7c1ce5a8b0452cf12ece262b0234ba56"
+  },
+  {
+    "file": "vegetation/grass_wispy_tall.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8c16e516832b8f77829d8d99cec01aad74cfa7740e27fcc7a3179f30bc118658"
+  },
+  {
+    "file": "vegetation/rock_medium_1.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "17f0988c1d1911d02776a08898cea8dbc23dec50f7feb74dd3f366a10d1ba7bf"
+  },
+  {
+    "file": "vegetation/rock_medium_2.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "bca80e6b0a84bdcc43bb19d024ea5898d0b548f9934a48dfd43da1cf9704a6b8"
+  },
+  {
+    "file": "vegetation/rock_medium_3.glb",
+    "source": "https://quaternius.com/packs/stylizednaturemegakit.html",
+    "download": "Stylized Nature MegaKit[Standard].zip",
+    "source_sha256": "298f6732b872e4cf7b30e6e7abf9641c7f6dc6b326df37ac089533ed7e3d58c9",
+    "author": "Quaternius",
+    "license": "CC0-1.0",
+    "sha256": "8decc98d2c3e3a6c0c911587b29010c3724bd9cdba8d89243dfa585b8ebe850f"
   }
 ]

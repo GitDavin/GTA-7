@@ -6,9 +6,8 @@ inline constexpr std::array<const char*,19> VehicleModels{{
     "ambulance", "delivery", "delivery-flat", "truck", "truck-flat", "firetruck", "garbage-truck",
     "race", "race-future", "tractor-police", "porsche-930"
 }};
-// Order is load-bearing: the baked island scene stores a variant index into
-// this list, chosen by terrain (0-5 broadleaf, 6-9 highland, 10-11 coastal).
-// See tools/import_polyhaven_trees.py for where these come from.
+// Order is load-bearing: the baked scene stores indices into these CC0 trees.
+// Broadleaf 0-4, pine 5-8, and twisted coastal trees 9-11.
 // Street dressing placed along the road network by World::placeProps().
 // height is the real-world size the normalized model is scaled back up to,
 // radius its footprint, and weight how many of a hundred kerbside slots this
@@ -36,6 +35,11 @@ inline constexpr float ManholeHeight = 0.12f;
 inline constexpr float LampSpacing = 22.0f;
 
 inline constexpr std::array<const char*,12> TreeModels{{
-    "tree_jacaranda", "tree_island_a", "tree_island_b", "tree_island_c", "tree_small", "tree_jacaranda_airy",
-    "tree_island_dense", "tree_island_wide", "tree_small_open", "tree_island_slim", "tree_quiver_a", "tree_quiver_b"
+    "commontree_1", "commontree_2", "commontree_3", "commontree_4", "commontree_5",
+    "pine_1", "pine_2", "pine_3", "pine_4", "twistedtree_1", "twistedtree_2", "twistedtree_3"
+}};
+inline constexpr std::array<const char*,9> GroundModels{{
+    "grass_common_short", "grass_wispy_tall", "flower_3_group",
+    "flower_4_group", "fern_1", "bush_common_flowers",
+    "rock_medium_1", "rock_medium_2", "rock_medium_3"
 }};

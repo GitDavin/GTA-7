@@ -13,8 +13,13 @@ The deterministic, standard-library Python authoring tool builds an original coa
 city inspired by Vice City's geography. Two islands face each other across a bay.
 Ocean Drive, its promenade and two beaches occupy the eastern shore; residential
 streets, civic buildings and parks connect to the western island's forested Sierra.
-Roads follow authored spline control points. Lots face curved streets, vegetation
-respects road clearance, and bridges remain separate decks above the seabed.
+Roads follow authored spline control points with extra samples around bends and
+terrain-shader edge blending. City streets have pavement transitions, lane and edge
+paint, and crosswalks; rural roads taper through a narrow dirt shoulder. Paint is
+placed by distance along the finished splines, interrupted at junctions, and
+checked against the baked asphalt mask. Districts use uneven streets and plots
+instead of rectangular block grids. Lots face curved streets, vegetation follows
+elevation and slope, and bridges remain separate decks above the seabed.
 Use `--output /tmp/island-preview` for experiments.
 
 Files and units:
@@ -22,13 +27,13 @@ Files and units:
 - `island.bin`: `STAISL2\n`, little-endian uint32 resolution, float32 spacing,
   sea level and seed, then resolution² float32 heights and coarse road coverage.
   A uint32 fine-mask resolution and resolution² unsigned bytes follow. The current
-  terrain is 1025² samples at 6 m spacing (6144 m square); road coverage is 4097²
-  samples at 1.5 m spacing. Coverage 145 marks earth paths, 255 asphalt.
+  terrain is 1025² samples at 6 m spacing (6144 m square); road coverage is 8193²
+  samples at 0.75 m spacing. Coverage 145 marks earth paths, 255 asphalt.
 - `island.scene`: `STA_SCENE 3`, followed by whitespace-separated records.
   `B`/`D`: solid/decorative box (center XYZ, size XYZ, RGB, facade flag, yaw).
   `T`: tree (feet XYZ, height, yaw, model index).
   `U`: prop (feet XYZ, yaw, height, model index).
-  `M`: terrain-following paint (center XZ, size XZ, RGB).
+  `M`: terrain-following paint (center XZ, size XZ, RGB, optional yaw).
   `R`: walkable ramp (center XZ, width, length, along-X flag, low/high heights, RGB).
   `L`: road (half-width, point count, XYZ points).
   `V`: vehicle (model, yaw, speed, point count, XYZ points).
@@ -62,6 +67,9 @@ batches are built/uploaded per frame, with a 96-batch cap. Distance hysteresis r
 recently visible cells without allowing memory to grow as the player explores.
 Trees and props use nearby spatial cells and shared GPU instancing; both color and
 shadow passes also perform their own frustum tests.
+Nine ground-detail species stream in deterministic 128 m cells near the camera.
+Candidate positions are filtered by elevation, slope, roads and solid objects;
+the color pass instances plants within 155 m and rock chunks within 330 m.
 
 Ambient actors activate near the player, at most one successful spawn per rendered
 frame, with limits of 24 vehicles and 40 pedestrians. Distant actors retire after
