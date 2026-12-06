@@ -1,7 +1,0 @@
-Ground-detail and rock models - CC0 1.0 Universal (public domain)
-
-Quaternius, Stylized Nature MegaKit (free Standard pack):
-https://quaternius.com/packs/stylizednaturemegakit.html
-
-Imported with tools/import_quaternius_nature.py. Source archive and output
-checksums are recorded in ../manifest.json.
