@@ -1,6 +1,7 @@
 # GTA 7 Fan Edition (C++ & OpenGL)
 
-**Disclaimer:** This game runs on top of the open-source Small Theft Auto (sTA) game. It is an unofficial fan-made project and is not affiliated with Rockstar Games or Take-Two Interactive.
+## DISCLAIMER
+ This game runs on top of the open-source Small Theft Auto (sTA) game. It is an unofficial fan-made project and is not affiliated with Rockstar Games or Take-Two Interactive.
 
 A 3D open-world action sandbox built in **C++** and **OpenGL**, featuring rigged skeletal-animated characters, drivable vehicles, island districts connected by bridges and ramps, AI traffic, and missions.
 
@@ -20,4 +21,3 @@ cmake --build out/build/linux-debug
 cd out/build/linux-debug
 ./sTA
 ```
-**DISCLAIMER:** This game is ran on top of the open-source Small Theft Auto (sTA) game. It is an unofficial fan-made project and is not affiliated with Rockstar Games or Take-Two Interactive.
